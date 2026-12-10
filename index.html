@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="oscuro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mi Día</title>
+<meta name="description" content="Te dice qué hacer ahora. Tu día como un camino de lecciones.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' https://accounts.google.com/gsi/style; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://www.googleapis.com https://accounts.google.com/gsi/ https://oauth2.googleapis.com/revoke; script-src 'self' https://accounts.google.com/gsi/client; frame-src https://accounts.google.com/gsi/; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'none'">
+<meta name="theme-color" content="#14181b">
+<meta name="color-scheme" content="dark light">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/componentes.css">
+<link rel="stylesheet" href="css/pantallas.css">
+<link rel="stylesheet" href="css/juego.css">
+<script src="js/tema-temprano.js"></script>
+</head>
+<body>
+<a class="saltar-contenido" href="#pantalla">Ir al contenido</a>
+<div id="banda-guardado" class="banda-guardado" role="alert" hidden></div>
+<main id="pantalla" tabindex="-1">
+<a href="#ajustes" id="btn-ajustes" class="btn btn-icono btn-plano btn-ajustes-app" aria-label="Ajustes"><svg class="ico" aria-hidden="true"><use href="icons/iconos.svg#ajustes"/></svg></a>
+<div id="vista"><div class="cargando" role="status"><div class="cargando-ficha"></div><p>Abriendo tu día…</p></div></div>
+</main>
+<nav class="pestanas" id="pestanas" aria-label="Secciones">
+<a href="#ahora" data-ruta="ahora"><svg class="ico" aria-hidden="true"><use href="icons/iconos.svg#ahora"/></svg><span aria-hidden="true">Aho­ra</span><span class="oculto-visual">Ahora</span></a>
+<a href="#camino" data-ruta="camino"><svg class="ico" aria-hidden="true"><use href="icons/iconos.svg#camino"/></svg><span aria-hidden="true">Ca­mino</span><span class="oculto-visual">Camino</span></a>
+<button type="button" class="pestana-captura" id="btn-captura" aria-label="Captura rápida"><svg class="ico" aria-hidden="true"><use href="icons/iconos.svg#mas"/></svg></button>
+<a href="#semana" data-ruta="semana"><svg class="ico" aria-hidden="true"><use href="icons/iconos.svg#semana"/></svg><span aria-hidden="true">Se­mana</span><span class="oculto-visual">Semana</span></a>
+<a href="#areas" data-ruta="areas"><svg class="ico" aria-hidden="true"><use href="icons/iconos.svg#areas"/></svg><span aria-hidden="true">Áre­as</span><span class="oculto-visual">Áreas</span></a>
+</nav>
+<div id="capa-hoja"></div>
+<div id="avisos" class="avisos" role="status" aria-live="polite"></div>
+<div id="festejo" class="festejo" aria-hidden="true"></div>
+<noscript><p style="padding:24px">Mi Día necesita JavaScript.</p></noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+:root {
+color-scheme: dark light;
+--tinta-sobre-area: #10151a;
+--azul: #4c9bff; --azul-canto: #1e5fc4; --azul-texto: light-dark(#1a56b5, #7db4ff);
+--coral: #ff7361; --coral-canto: #c23f2e; --coral-texto: light-dark(#a52d1e, #ff8a7a);
+--verde: #3ecf86; --verde-canto: #1b8a54; --verde-texto: light-dark(#14703f, #3ecf86);
+--sol: #ffcb47; --sol-canto: #b98300; --sol-texto: light-dark(#7a5600, #ffcb47);
+--azul-marca: light-dark(#1e5fc4, #4c9bff); --coral-marca: light-dark(#c23f2e, #ff7361);
+--verde-marca: light-dark(#1b8a54, #3ecf86); --sol-marca: light-dark(#9a6c00, #ffcb47);
+--lila: #b59cff; --lila-canto: #6f4fd6; --lila-texto: light-dark(#5a3cc0, #b59cff);
+--escala: 1;
+--fuente: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+--t-s: calc(0.9375rem * var(--escala));
+--t-m: calc(1.125rem * var(--escala));
+--t-l: calc(1.5rem * var(--escala));
+--t-xl: calc(2rem * var(--escala));
+--t-cifra: calc(var(--t-xl) * 1.8);
+--peso-normal: 500; --peso-fuerte: 700; --peso-cifra: 800;
+--e-1: 4px; --e-2: 8px; --e-3: 12px; --e-4: 16px; --e-5: 20px; --e-6: 24px; --e-8: 32px;
+--d-toque: 120ms; --d-cambio: 240ms; --d-festejo: 600ms;
+--curva: cubic-bezier(.2, .8, .2, 1);
+--curva-rebote: cubic-bezier(.3, 1.5, .5, 1);
+--alto-pestanas: 84px;
+--seguro-abajo: env(safe-area-inset-bottom, 0px);
+}
+[data-theme="claro"] { color-scheme: light; }
+[data-theme="oscuro"] { color-scheme: dark; }
+:root, [data-tema="relieve"] {
+--fondo: light-dark(#eef2f5, #12171d);
+--superficie: light-dark(#ffffff, #1d242c);
+--superficie-2: light-dark(#e1e7ec, #29323b);
+--canto: light-dark(#c3ccd4, #07090c);
+--linea: light-dark(#cdd5dc, #38434e);
+--borde: light-dark(#76828c, #75808b);
+--tinta: light-dark(#10151a, #f2f5f7);
+--tinta-suave: light-dark(#525e69, #a7b2bc);
+--velo: light-dark(#10151a66, #000000a6);
+--acento: light-dark(#7a3fd6, #cc9bff);
+--acento-texto: light-dark(#6a2fc4, #dab0ff);
+--sobre-acento: light-dark(#ffffff, #10151a);
+--tinte: light-dark(#ede5fb, #33284f);
+--barra: light-dark(#ffffff, #1a2028);
+--primario: light-dark(#10151a, #f2f5f7);
+--sobre-primario: light-dark(#ffffff, #10151a);
+--hecho: #10151a;
+--sobre-hecho: #ffffff;
+--ficha-luz: #ffffff;
+--ficha-mezcla: 100%;
+--ficha-angulo: 180deg;
+--r-s: 12px; --r-m: 20px; --r-l: 28px; --r-nodo: 22px;
+--alto-canto-s: 4px; --alto-canto-m: 6px; --alto-canto-l: 8px;
+}
+[data-tema="bosque"] {
+--fondo: light-dark(#e2efe4, #0a1f14);
+--superficie: light-dark(#f9fdf9, #12291c);
+--superficie-2: light-dark(#cfe3d4, #1c3a29);
+--canto: light-dark(#b2ccb8, #030e07);
+--linea: light-dark(#c0d8c6, #2c4d39);
+--borde: light-dark(#5f7a66, #6a8d74);
+--tinta: light-dark(#0b1d12, #eaf7ee);
+--tinta-suave: light-dark(#44604c, #a0c2a9);
+--velo: light-dark(#0b1d1266, #000000a6);
+--acento: light-dark(#0d6e6e, #45d3d0);
+--acento-texto: light-dark(#0a5e5e, #74e2de);
+--sobre-acento: light-dark(#ffffff, #0b1d12);
+--tinte: light-dark(#cdeeea, #14403e);
+--barra: light-dark(#effaf2, #0d2418);
+--primario: light-dark(#0d6e6e, #45d3d0);
+--sobre-primario: light-dark(#ffffff, #0b1d12);
+--hecho: #0d3d25;
+--sobre-hecho: #ffffff;
+--ficha-luz: #ffffff;
+--ficha-mezcla: 74%;
+--ficha-angulo: 165deg;
+--r-s: 16px; --r-m: 26px; --r-l: 34px; --r-nodo: 30px;
+--alto-canto-s: 3px; --alto-canto-m: 4px; --alto-canto-l: 6px;
+}
+[data-tema="amanecer"] {
+--fondo: light-dark(#fcefe2, #26170f);
+--superficie: light-dark(#fffaf4, #352219);
+--superficie-2: light-dark(#f6dfca, #472f23);
+--canto: light-dark(#e6c6aa, #0f0704);
+--linea: light-dark(#efd5bf, #5c4033);
+--borde: light-dark(#8b6f5f, #9a7d6d);
+--tinta: light-dark(#2a160c, #fcf0e7);
+--tinta-suave: light-dark(#6c4f3f, #d4b8a6);
+--velo: light-dark(#2a160c66, #000000a6);
+--acento: light-dark(#a35a00, #ffa64d);
+--acento-texto: light-dark(#8a4c00, #ffb262);
+--sobre-acento: light-dark(#ffffff, #2a160c);
+--tinte: light-dark(#fbe7c6, #4a3216);
+--barra: light-dark(#fff3e6, #2d1b12);
+--primario: light-dark(#a35a00, #ffa64d);
+--sobre-primario: light-dark(#ffffff, #2a160c);
+--hecho: #5e200d;
+--sobre-hecho: #ffffff;
+--ficha-luz: #ffe3ad;
+--ficha-mezcla: 62%;
+--ficha-angulo: 135deg;
+--r-s: 20px; --r-m: 30px; --r-l: 40px; --r-nodo: 36px;
+--alto-canto-s: 3px; --alto-canto-m: 5px; --alto-canto-l: 7px;
+}
+[data-texto="grande"] { --escala: 1.2; }
+[data-texto="muy-grande"] { --escala: 1.4; }
+[data-area="escuela"] { --area: var(--azul); --area-canto: var(--azul-canto); --area-texto: var(--azul-texto); --area-marca: var(--azul-marca); }
+[data-area="mdg"] { --area: var(--coral); --area-canto: var(--coral-canto); --area-texto: var(--coral-texto); --area-marca: var(--coral-marca); }
+[data-area="estudios"] { --area: var(--verde); --area-canto: var(--verde-canto); --area-texto: var(--verde-texto); --area-marca: var(--verde-marca); }
+[data-area="personal"] { --area: var(--sol); --area-canto: var(--sol-canto); --area-texto: var(--sol-texto); --area-marca: var(--sol-marca); }
+[data-area="nada"] { --area: var(--superficie-2); --area-canto: var(--canto); --area-texto: var(--tinta-suave); }
+@media (prefers-reduced-motion: reduce) {
+:root { --d-toque: 0ms; --d-cambio: 0ms; --d-festejo: 0ms; }
+*, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+[data-movimiento="off"] { --d-toque: 0ms; --d-cambio: 0ms; --d-festejo: 0ms; }
+[data-movimiento="off"] *, [data-movimiento="off"] *::before, [data-movimiento="off"] *::after { animation: none !important; transition: none !important; }
