@@ -1,0 +1,9 @@
+{
+  "appId": "io.github.melgarcuell.midia",
+  "appName": "Mi Día",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false,
+    "webContentsDebuggingEnabled": false
+  }
+}

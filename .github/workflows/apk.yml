@@ -1,0 +1,77 @@
+name: APK de Android
+
+on:
+  push:
+    branches: [android-apk]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    env:
+      VERSION_CODE: ${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Instalar Capacitor
+        run: npm ci
+
+      - name: Copiar la app web a la APK
+        run: npm run sync
+
+      - name: Preparar la llave de firma (si existe)
+        env:
+          MIDIA_KEYSTORE_BASE64: ${{ secrets.MIDIA_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$MIDIA_KEYSTORE_BASE64" ]; then
+            echo "$MIDIA_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/midia.keystore"
+            echo "MIDIA_KEYSTORE_FILE=$RUNNER_TEMP/midia.keystore" >> "$GITHUB_ENV"
+            echo "TAREA=assembleRelease" >> "$GITHUB_ENV"
+            echo "SALIDA=android/app/build/outputs/apk/release/app-release.apk" >> "$GITHUB_ENV"
+          else
+            echo "::notice::Sin llave fija: se firma con una llave de prueba."
+            echo "TAREA=assembleDebug" >> "$GITHUB_ENV"
+            echo "SALIDA=android/app/build/outputs/apk/debug/app-debug.apk" >> "$GITHUB_ENV"
+          fi
+
+      - name: Compilar la APK
+        working-directory: android
+        env:
+          MIDIA_KEYSTORE_PASSWORD: ${{ secrets.MIDIA_KEYSTORE_PASSWORD }}
+          MIDIA_KEY_ALIAS: ${{ secrets.MIDIA_KEY_ALIAS }}
+          MIDIA_KEY_PASSWORD: ${{ secrets.MIDIA_KEY_PASSWORD }}
+        run: ./gradlew --no-daemon "$TAREA"
+
+      - name: Nombrar la APK
+        run: cp "$SALIDA" "mi-dia-${VERSION_CODE}.apk" && ls -la mi-dia-*.apk
+
+      - uses: actions/upload-artifact@v5
+        with:
+          name: mi-dia-apk
+          path: mi-dia-*.apk
+
+      - name: Publicar la APK como Release para bajarla desde el celular
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "apk-${VERSION_CODE}" "mi-dia-${VERSION_CODE}.apk" \
+            --target "$GITHUB_SHA" --prerelease \
+            --title "Mi Día APK ${VERSION_CODE}" \
+            --notes "APK de Mi Día para Android. Bájala desde el celular e instálala."
